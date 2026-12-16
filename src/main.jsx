@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HashRouter, Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom';
-import { program, teachers, careers, codeExamples, codeQuiz, projects, news, tips, quiz, faq, partners, ctfChallenges, achievements } from './data';
+import { program, teachers, careers, codeExamples, codeQuiz, secureCodeChecklist, projects, news, tips, quiz, faq, partners, ctfChallenges, achievements } from './data';
 import { passwordLevel, questionErrors } from './security';
 import './style.css';
 import './cover.css';
@@ -283,6 +283,23 @@ function CodeQuiz() {
   </section>;
 }
 
+function SecureChecklist() {
+  const [checked, setChecked] = useState([]);
+  function toggle(id) {
+    setChecked(current => current.includes(id) ? current.filter(item => item !== id) : [...current, id]);
+  }
+  return <section className="secure-checklist" aria-labelledby="secure-checklist-heading">
+    <div className="checklist-heading"><div><p className="eyebrow">ПЕРЕД КОММИТОМ</p><h2 id="secure-checklist-heading">Пять быстрых проверок</h2></div><span aria-live="polite">{checked.length} / {secureCodeChecklist.length}</span></div>
+    <div className="checklist-progress" role="progressbar" aria-label="Готовность безопасного кода" aria-valuemin={0} aria-valuemax={secureCodeChecklist.length} aria-valuenow={checked.length}><span style={{ width: `${(checked.length / secureCodeChecklist.length) * 100}%` }} /></div>
+    <div className="checklist-items">{secureCodeChecklist.map(item => <label className={checked.includes(item.id) ? 'secure-check-row is-checked' : 'secure-check-row'} key={item.id}>
+      <input type="checkbox" checked={checked.includes(item.id)} onChange={() => toggle(item.id)} />
+      <span>{item.label}</span>
+    </label>)}</div>
+    {checked.length === secureCodeChecklist.length && <p className="checklist-complete" role="status">Проверки отмечены. Перед выпуском всё равно проверь код и настройки на сервере.</p>}
+    <small>Отметки живут только в этой вкладке.</small>
+  </section>;
+}
+
 function CodeLab() {
   const [selected, setSelected] = useState(0);
   const [copyMessage, setCopyMessage] = useState('');
@@ -325,6 +342,7 @@ function CodeLab() {
       <div className="safe-preview"><div className="safe-preview-head"><span><i /> ПРЕДПРОСМОТР</span><span>TEXT NODE</span></div><p>{sample || 'Текст появится здесь'}</p><div className="safe-preview-foot">ЭКРАНИРУЕМЫЙ ВЫВОД <span>● SAFE</span></div></div>
     </section>
     <CodeQuiz />
+    <SecureChecklist />
   </Page>;
 }
 

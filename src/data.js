@@ -141,6 +141,14 @@ export const codeQuiz = [
   },
 ];
 
+export const secureCodeChecklist = [
+  { id: 'bound-values', label: 'Передавать значения параметрами, а не склеивать с SQL.' },
+  { id: 'safe-output', label: 'Показывать недоверенный текст с контекстным экранированием.' },
+  { id: 'password-hash', label: 'Хранить парольный хэш, а не исходный пароль.' },
+  { id: 'least-access', label: 'Давать сервису только нужные права доступа.' },
+  { id: 'clean-logs', label: 'Не записывать пароли, токены и ключи в журналы.' },
+];
+
 export const partners = [
   { name: 'Beeline', image: '/images/partners/beeline.webp' },
   { name: 'EPAM', image: '/images/partners/epam.webp' },
