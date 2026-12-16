@@ -230,6 +230,22 @@ function Program() {
   </Page>;
 }
 
+const codeTokenPattern = /(\/\/.*|#.*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`|<\/?[A-Za-z][\w.-]*|\/>|\b(?:const|await|function|return|from|import|for|if|in|print|async|def|let|var|new|class)\b|\b\d+\b)/g;
+
+function CodeLine({ value }) {
+  const pieces = value.split(codeTokenPattern);
+  return <span className="code-line">{pieces.map((piece, index) => {
+    if (!piece) return null;
+    let type = '';
+    if (/^(\/\/|#)/.test(piece)) type = 'comment';
+    else if (/^["'`]/.test(piece)) type = 'string';
+    else if (/^<\/?|^\/>/.test(piece)) type = 'tag';
+    else if (/^\d+$/.test(piece)) type = 'number';
+    else if (/^(const|await|function|return|from|import|for|if|in|print|async|def|let|var|new|class)$/.test(piece)) type = 'keyword';
+    return type ? <span className={`token-${type}`} key={index}>{piece}</span> : piece;
+  })}</span>;
+}
+
 function CodeLab() {
   const [selected, setSelected] = useState(0);
   const [copyMessage, setCopyMessage] = useState('');
@@ -253,12 +269,12 @@ function CodeLab() {
 
   return <Page kicker="/ ЛАБОРАТОРИЯ КОДА" title="Код с защитой внутри" intro="Три коротких паттерна для баз данных, интерфейсов и анализа событий. Примеры учебные: проверяй их на тестовых данных.">
     <section className="code-workbench" aria-label="Примеры защитного кода">
-      <div className="code-tabs" role="tablist" aria-label="Выбери пример кода">
-        {codeExamples.map((item, index) => <button key={item.id} type="button" role="tab" id={`code-tab-${item.id}`} aria-selected={selected === index} aria-controls="code-panel" onClick={() => selectExample(index)}>{item.tab}</button>)}
+      <div className="code-tabs" role="group" aria-label="Выбери пример кода">
+        {codeExamples.map((item, index) => <button key={item.id} type="button" aria-pressed={selected === index} onClick={() => selectExample(index)}>{item.tab}</button>)}
       </div>
       <div className="code-window">
         <div className="code-window-bar"><span className="code-file"><i />{example.filename}</span><span className="code-language">{example.language}</span><button className="copy-code" type="button" onClick={copyExample}>Копировать ↗</button></div>
-        <pre id="code-panel" role="tabpanel" tabIndex={0} aria-labelledby={`code-tab-${example.id}`}><code>{example.code.split('\n').map((line, index) => <span className="code-line" key={index}>{line || '\u00a0'}</span>)}</code></pre>
+        <pre id="code-panel" tabIndex={0} aria-label={`Пример кода: ${example.title}`}><code>{example.code.split('\n').map((line, index) => <CodeLine key={index} value={line || '\u00a0'} />)}</code></pre>
         <div className="code-window-foot"><span>УЧЕБНЫЙ ПРИМЕР · БЕЗ СЕКРЕТОВ</span><span className="copy-status" role="status" aria-live="polite">{copyMessage || 'ПЕРЕМЕННЫЕ — ТОЛЬКО ДАННЫЕ'}</span></div>
       </div>
       <aside className="code-explainer"><p className="eyebrow">{example.language}</p><h2>{example.title}</h2><p>{example.explanation}</p></aside>
