@@ -6,15 +6,15 @@ export const program = [
 ];
 
 export const teachers = [
-  { name: 'Доолос Айбек', role: 'Завуч · преподаватель кибербезопасности', subject: 'Кибербезопасность, инженерные дисциплины', bio: 'Преподавал физику, математику и инженерные дисциплины в колледже и университете; участвовал в разработке учебных программ и экзаменов.', image: '/images/teachers/aibek-doolos.jpg' },
-  { name: 'Рамиль Салихар', role: 'Разработчик · преподаватель', subject: 'Программирование и разработка', bio: 'Участвовал в ICPC NERC Finals 2022 и основал Dev Club — сообщество разработчиков, работающих над реальными проектами.', image: '/images/teachers/ramil-salikhar.jpg' },
-  { name: 'Нурлан Шайдуллаев', role: 'Генеральный директор E|C', subject: 'Computer Science и ICT', bio: 'Руководит колледжем. Вёл обучение Computer Science и ICT для преподавателей и программный буткемп на кампусе UCA в Нарыне.', image: '/images/teachers/nurlan.jpg' },
-  { name: 'Элдар Уланов', role: 'Менеджер проектов · преподаватель', subject: 'Цифровая грамотность и Computer Literacy', bio: 'Сооснователь APRD и руководитель проектов в цифровых продуктах. Ведёт Computer Literacy в колледже.', image: '/images/teachers/eldar.jpg' },
-  { name: 'Жибек Алыкулова', role: 'Руководитель программы «Менеджмент» · академический эдвайзер Enactus EC', subject: 'Менеджмент и наставничество', bio: 'Имеет опыт учебной, методической и административной работы. В публикации Enactus EC отмечена как «Лучший академический эдвайзер года».', image: '/images/teachers/zhibek-alykulova.jpg' },
-  { name: 'Нуржан Бексултанова', role: 'Преподаватель химии', subject: 'Химия', bio: 'Разрабатывала учебные материалы, участвовала в научных проектах, рецензировании статей и организации международных конференций.', image: '/images/teachers/nurzhan-beksultanova.jpg' },
-  { name: 'Зумрад Уйсал', role: 'Преподаватель английского языка', subject: 'Английский для учёбы и работы', bio: 'Получила Master of Arts in Teaching в AUCA. Более 25 лет работала в международных образовательных учреждениях.', image: '/images/teachers/zumrad-uysal.jpg' },
-  { name: 'Жылдыз Бийгелдиева', role: 'Преподаватель английского языка', subject: 'Английский и академическое наставничество', bio: 'Более 10 лет преподаёт в международной среде. Работала в Кыргызстане, Лаосе и США, руководила командой Model United Nations.', image: '/images/teachers/jyldyz-biigeldieva.jpg' },
-  { name: 'Мунара Бекболотова', role: 'Психолог · профориентолог', subject: 'Профориентация и поддержка студентов', bio: 'Психологическое образование получила в Istanbul University. Консультирует студентов, родителей и педагогов.', image: '/images/teachers/munara-bekbolotova.jpg' },
+  { name: 'Доолос Айбек', role: 'Завуч · преподаватель кибербезопасности', subject: 'Кибербезопасность, инженерные дисциплины', bio: 'Преподавал физику, математику и инженерные дисциплины в колледже и университете; участвовал в разработке учебных программ и экзаменов.', image: 'images/teachers/aibek-doolos.jpg' },
+  { name: 'Рамиль Салихар', role: 'Разработчик · преподаватель', subject: 'Программирование и разработка', bio: 'Участвовал в ICPC NERC Finals 2022 и основал Dev Club — сообщество разработчиков, работающих над реальными проектами.', image: 'images/teachers/ramil-salikhar.jpg' },
+  { name: 'Нурлан Шайдуллаев', role: 'Генеральный директор E|C', subject: 'Computer Science и ICT', bio: 'Руководит колледжем. Вёл обучение Computer Science и ICT для преподавателей и программный буткемп на кампусе UCA в Нарыне.', image: 'images/teachers/nurlan.jpg' },
+  { name: 'Элдар Уланов', role: 'Менеджер проектов · преподаватель', subject: 'Цифровая грамотность и Computer Literacy', bio: 'Сооснователь APRD и руководитель проектов в цифровых продуктах. Ведёт Computer Literacy в колледже.', image: 'images/teachers/eldar.jpg' },
+  { name: 'Жибек Алыкулова', role: 'Руководитель программы «Менеджмент» · академический эдвайзер Enactus EC', subject: 'Менеджмент и наставничество', bio: 'Имеет опыт учебной, методической и административной работы. В публикации Enactus EC отмечена как «Лучший академический эдвайзер года».', image: 'images/teachers/zhibek-alykulova.jpg' },
+  { name: 'Нуржан Бексултанова', role: 'Преподаватель химии', subject: 'Химия', bio: 'Разрабатывала учебные материалы, участвовала в научных проектах, рецензировании статей и организации международных конференций.', image: 'images/teachers/nurzhan-beksultanova.jpg' },
+  { name: 'Зумрад Уйсал', role: 'Преподаватель английского языка', subject: 'Английский для учёбы и работы', bio: 'Получила Master of Arts in Teaching в AUCA. Более 25 лет работала в международных образовательных учреждениях.', image: 'images/teachers/zumrad-uysal.jpg' },
+  { name: 'Жылдыз Бийгелдиева', role: 'Преподаватель английского языка', subject: 'Английский и академическое наставничество', bio: 'Более 10 лет преподаёт в международной среде. Работала в Кыргызстане, Лаосе и США, руководила командой Model United Nations.', image: 'images/teachers/jyldyz-biigeldieva.jpg' },
+  { name: 'Мунара Бекболотова', role: 'Психолог · профориентолог', subject: 'Профориентация и поддержка студентов', bio: 'Психологическое образование получила в Istanbul University. Консультирует студентов, родителей и педагогов.', image: 'images/teachers/munara-bekbolotova.jpg' },
 ];
 
 export const careers = [
@@ -150,21 +150,21 @@ export const secureCodeChecklist = [
 ];
 
 export const partners = [
-  { name: 'Beeline', image: '/images/partners/beeline.webp' },
-  { name: 'EPAM', image: '/images/partners/epam.webp' },
-  { name: 'DemirBank', image: '/images/partners/demir.webp' },
-  { name: 'Bakai Bank', image: '/images/partners/bakai.webp' },
-  { name: 'KTRK', image: '/images/partners/ktrk.webp' },
-  { name: 'Kyrgyz Concept', image: '/images/partners/krjc.webp' },
-  { name: 'High Technology Park', image: '/images/partners/htp.webp' },
-  { name: 'APRD', image: '/images/partners/aprd.webp' },
+  { name: 'Beeline', image: 'images/partners/beeline.webp' },
+  { name: 'EPAM', image: 'images/partners/epam.webp' },
+  { name: 'DemirBank', image: 'images/partners/demir.webp' },
+  { name: 'Bakai Bank', image: 'images/partners/bakai.webp' },
+  { name: 'KTRK', image: 'images/partners/ktrk.webp' },
+  { name: 'Kyrgyz Concept', image: 'images/partners/krjc.webp' },
+  { name: 'High Technology Park', image: 'images/partners/htp.webp' },
+  { name: 'APRD', image: 'images/partners/aprd.webp' },
 ];
 
 // Это учебные концепции проектов, а не заявления о завершённых работах студентов.
 export const projects = [
-  { id: 'night-watch', label: 'Мониторинг', title: 'Ночной дозор', body: 'Концепция панели для просмотра учебных журналов входа и поиска необычных повторов.', image: '/images/students/campus4.jpg', imageAlt: 'Студенты вместе работают за ноутбуком' },
-  { id: 'phishing-radar', label: 'Обучение', title: 'Фишинг-радар', body: 'Идея тренажёра, который помогает проверять отправителя и замечать давление в подозрительных письмах.', image: '/images/students/campus2.jpg', imageAlt: 'Студенты обсуждают учебную задачу' },
-  { id: 'access-map', label: 'Приватность', title: 'Карта доступа', body: 'Макет схемы ролей и разрешений для учебной команды.', image: '/images/students/campus1.jpg', imageAlt: 'Учебное пространство инженерного колледжа' },
+  { id: 'night-watch', label: 'Мониторинг', title: 'Ночной дозор', body: 'Концепция панели для просмотра учебных журналов входа и поиска необычных повторов.', image: 'images/students/campus4.jpg', imageAlt: 'Студенты вместе работают за ноутбуком' },
+  { id: 'phishing-radar', label: 'Обучение', title: 'Фишинг-радар', body: 'Идея тренажёра, который помогает проверять отправителя и замечать давление в подозрительных письмах.', image: 'images/students/campus2.jpg', imageAlt: 'Студенты обсуждают учебную задачу' },
+  { id: 'access-map', label: 'Приватность', title: 'Карта доступа', body: 'Макет схемы ролей и разрешений для учебной команды.', image: 'images/students/campus1.jpg', imageAlt: 'Учебное пространство инженерного колледжа' },
 ];
 
 export const news = [

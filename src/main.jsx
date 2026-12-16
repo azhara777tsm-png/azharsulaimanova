@@ -10,6 +10,11 @@ import './green-theme.css';
 import './code-lab.css';
 import collegeMark from './assets/college-mark.svg';
 
+document.documentElement.style.setProperty(
+  '--mountain-image',
+  `url("${import.meta.env.BASE_URL}images/mountains/mountains-fog.jpg")`,
+);
+
 const college = {
   name: 'Инженерный колледж',
   website: 'https://college.edu.kg/',
