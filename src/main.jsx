@@ -321,14 +321,26 @@ function CodeLab() {
     setCopyMessage('');
   }
 
+  function handleTabKey(event, index) {
+    let next = index;
+    if (event.key === 'ArrowRight') next = (index + 1) % codeExamples.length;
+    else if (event.key === 'ArrowLeft') next = (index - 1 + codeExamples.length) % codeExamples.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = codeExamples.length - 1;
+    else return;
+    event.preventDefault();
+    selectExample(next);
+    event.currentTarget.parentElement.querySelectorAll('[role="tab"]')[next]?.focus();
+  }
+
   return <Page kicker="/ ЛАБОРАТОРИЯ КОДА" title="Код с защитой внутри" intro="Четыре коротких паттерна для паролей, баз данных, интерфейсов и анализа событий. Примеры учебные: проверяй их на тестовых данных.">
     <section className="code-workbench" aria-label="Примеры защитного кода">
-      <div className="code-tabs" role="group" aria-label="Выбери пример кода">
-        {codeExamples.map((item, index) => <button key={item.id} type="button" aria-pressed={selected === index} onClick={() => selectExample(index)}>{item.tab}</button>)}
+      <div className="code-tabs" role="tablist" aria-label="Выбери пример кода">
+        {codeExamples.map((item, index) => <button key={item.id} id={`code-tab-${item.id}`} type="button" role="tab" aria-selected={selected === index} aria-controls="code-panel" tabIndex={selected === index ? 0 : -1} onKeyDown={event => handleTabKey(event, index)} onClick={() => selectExample(index)}>{item.tab}</button>)}
       </div>
       <div className="code-window">
         <div className="code-window-bar"><span className="code-file"><i />{example.filename}</span><span className="code-language">{example.language}</span><button className="copy-code" type="button" onClick={copyExample}>Копировать ↗</button></div>
-        <pre id="code-panel" tabIndex={0} aria-label={`Пример кода: ${example.title}`}><code>{example.code.split('\n').map((line, index) => <CodeLine key={index} value={line || '\u00a0'} />)}</code></pre>
+        <pre id="code-panel" role="tabpanel" aria-labelledby={`code-tab-${example.id}`} tabIndex={0}><code>{example.code.split('\n').map((line, index) => <CodeLine key={index} value={line || '\u00a0'} />)}</code></pre>
         <div className="code-window-foot"><span>УЧЕБНЫЙ ПРИМЕР · БЕЗ СЕКРЕТОВ</span><span className="copy-status" role="status" aria-live="polite">{copyMessage || 'ПЕРЕМЕННЫЕ — ТОЛЬКО ДАННЫЕ'}</span></div>
       </div>
       <aside className="code-explainer"><p className="eyebrow">{example.language}</p><h2>{example.title}</h2><p>{example.explanation}</p></aside>

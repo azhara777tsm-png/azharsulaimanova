@@ -178,7 +178,7 @@
 }
 
 .code-tabs button:hover { border-color: #9dda79; transform: translateY(-2px); }
-.code-tabs button[aria-pressed="true"] {
+.code-tabs button[aria-selected="true"] {
   border-color: #b8e993;
   background: linear-gradient(120deg, #73c668, #c1e98b);
   color: #10200e;
