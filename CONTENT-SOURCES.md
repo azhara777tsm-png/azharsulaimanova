@@ -13,5 +13,6 @@
 - Снежные горы: фото Alexander Lyubavin на [Unsplash](https://unsplash.com/photos/snow-capped-mountain-l3PTwdtzqc8).
 - Лицензия фотографий Unsplash: [Unsplash License](https://unsplash.com/license).
 - Примеры параметризованных запросов: [OWASP SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html).
+- Хранение паролей через Argon2id: [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
 - События входа и проверка журналов: [OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html).
 - Безопасный текстовый вывод в React: [React — dangerouslySetInnerHTML](https://react.dev/reference/react-dom/components/common#dangerously-setting-the-inner-html).

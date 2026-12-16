@@ -167,6 +167,7 @@ function Home() {
 }
 
 function HomeCodePeek() {
+  const queryExample = codeExamples.find(item => item.id === 'sql-parameters');
   return <section className="code-peek wrap" aria-labelledby="code-peek-heading">
     <div className="code-peek-copy">
       <p className="eyebrow">SECURE BY DESIGN / 03 ПАТТЕРНА</p>
@@ -175,8 +176,8 @@ function HomeCodePeek() {
       <Link className="button" to="/code">Открыть лабораторию кода <span aria-hidden="true">↗</span></Link>
     </div>
     <div className="code-peek-window" aria-label="Пример параметризованного SQL-запроса">
-      <div className="code-peek-bar"><span><i /> queries/users.js</span><span>JavaScript</span></div>
-      <pre><code>{codeExamples[0].code}</code></pre>
+      <div className="code-peek-bar"><span><i /> {queryExample.filename}</span><span>JavaScript</span></div>
+      <pre><code>{queryExample.code}</code></pre>
       <div className="code-peek-status"><span>● ЗАПРОС ГОТОВ</span><span>ВВОД ПЕРЕДАН ОТДЕЛЬНО</span></div>
     </div>
   </section>;
@@ -267,7 +268,7 @@ function CodeLab() {
     setCopyMessage('');
   }
 
-  return <Page kicker="/ ЛАБОРАТОРИЯ КОДА" title="Код с защитой внутри" intro="Три коротких паттерна для баз данных, интерфейсов и анализа событий. Примеры учебные: проверяй их на тестовых данных.">
+  return <Page kicker="/ ЛАБОРАТОРИЯ КОДА" title="Код с защитой внутри" intro="Четыре коротких паттерна для паролей, баз данных, интерфейсов и анализа событий. Примеры учебные: проверяй их на тестовых данных.">
     <section className="code-workbench" aria-label="Примеры защитного кода">
       <div className="code-tabs" role="group" aria-label="Выбери пример кода">
         {codeExamples.map((item, index) => <button key={item.id} type="button" aria-pressed={selected === index} onClick={() => selectExample(index)}>{item.tab}</button>)}

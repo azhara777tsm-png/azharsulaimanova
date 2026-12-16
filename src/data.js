@@ -26,6 +26,25 @@ export const careers = [
 
 export const codeExamples = [
   {
+    id: 'argon2-passwords',
+    tab: 'Пароли · Python',
+    language: 'Python / Argon2id',
+    filename: 'auth/passwords.py',
+    title: 'Храни только проверяемый хэш',
+    explanation: 'PasswordHasher создаёт уникальную соль и кодированную строку Argon2id. Сохраняй её вместо исходного пароля; подбирай параметры под сервер и измеряй время проверки.',
+    code: `from argon2 import PasswordHasher
+from argon2.exceptions import VerifyMismatchError
+
+hasher = PasswordHasher()
+saved_hash = hasher.hash(password)
+
+try:
+    hasher.verify(saved_hash, submitted_password)
+    authenticated = True
+except VerifyMismatchError:
+    authenticated = False`,
+  },
+  {
     id: 'sql-parameters',
     tab: 'SQL · JavaScript',
     language: 'JavaScript / PostgreSQL',
