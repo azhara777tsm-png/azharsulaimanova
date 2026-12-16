@@ -43,6 +43,12 @@ try:
     authenticated = True
 except VerifyMismatchError:
     authenticated = False`,
+    walkthrough: [
+      { code: 'PasswordHasher()', explanation: 'Используй библиотеку, созданную для парольного хэширования, и проверь её параметры для своей нагрузки.' },
+      { code: 'hasher.hash(password)', explanation: 'Библиотека создаёт соль и кодированный хэш. В базу попадает только saved_hash.' },
+      { code: 'hasher.verify(saved_hash, submitted_password)', explanation: 'Сравнение выполняется библиотекой; не расшифровывай и не сравнивай хэш вручную.' },
+      { code: 'VerifyMismatchError', explanation: 'Неверный пароль — ожидаемый результат проверки. Обработай его без раскрытия деталей учётной записи.' },
+    ],
   },
   {
     id: 'sql-parameters',
@@ -55,6 +61,11 @@ except VerifyMismatchError:
   "SELECT id, email FROM users WHERE email = $1",
   [email]
 );`,
+    walkthrough: [
+      { code: 'db.query(...)', explanation: 'Драйвер отправляет запрос в базу данных, не собирая его конкатенацией строк.' },
+      { code: '$1', explanation: 'Плейсхолдер обозначает позицию значения, но не позволяет вводу изменить структуру SQL.' },
+      { code: '[email]', explanation: 'Значение передаётся отдельно и связывается с плейсхолдером драйвером.' },
+    ],
   },
   {
     id: 'react-text',
@@ -66,6 +77,11 @@ except VerifyMismatchError:
     code: `function Comment({ message }) {
   return <p className="comment">{message}</p>;
 }`,
+    walkthrough: [
+      { code: 'message', explanation: 'Значение приходит из данных, которые пользователь может контролировать.' },
+      { code: '{message}', explanation: 'JSX отображает строку как текст. Теги из строки не выполняются как HTML.' },
+      { code: 'dangerouslySetInnerHTML', explanation: 'Этот API меняет обычный текстовый вывод на вставку HTML; не передавай туда непроверенный ввод.' },
+    ],
   },
   {
     id: 'log-review',
@@ -87,6 +103,11 @@ counts = Counter(event["source"] for event in failed)
 for source, count in counts.items():
     if count >= 5:
         print(f"Review {source}: {count} failures")`,
+    walkthrough: [
+      { code: 'events', explanation: 'Пример использует локальные тестовые события, а не подключается к реальному журналу.' },
+      { code: 'Counter(...)', explanation: 'Подсчёт помогает заметить повторение; сам по себе порог не доказывает атаку.' },
+      { code: 'Review source', explanation: 'Это сигнал для ручной проверки и согласованной процедуры, а не автоматической блокировки.' },
+    ],
   },
 ];
 

@@ -316,6 +316,10 @@ function CodeLab() {
       </div>
       <aside className="code-explainer"><p className="eyebrow">{example.language}</p><h2>{example.title}</h2><p>{example.explanation}</p></aside>
     </section>
+    <details className="code-walkthrough">
+      <summary><span>Разобрать пример по шагам</span><span aria-hidden="true">＋</span></summary>
+      <ol>{example.walkthrough.map((item, index) => <li key={item.code}><span>{String(index + 1).padStart(2, '0')}</span><div><code>{item.code}</code><p>{item.explanation}</p></div></li>)}</ol>
+    </details>
     <section className="xss-demo" aria-labelledby="xss-demo-heading">
       <div className="xss-demo-copy"><p className="eyebrow">ИНТЕРАКТИВНАЯ ПРОВЕРКА</p><h2 id="xss-demo-heading">Строка или разметка?</h2><p>Попробуй вставить HTML. React выведет ввод как обычный текст — он не станет исполняемой разметкой.</p><label htmlFor="safe-preview-input">Учебный ввод</label><textarea id="safe-preview-input" rows={3} maxLength={300} value={sample} onChange={event => setSample(event.target.value)} /><small>Ввод остаётся в этой вкладке и никуда не отправляется.</small></div>
       <div className="safe-preview"><div className="safe-preview-head"><span><i /> ПРЕДПРОСМОТР</span><span>TEXT NODE</span></div><p>{sample || 'Текст появится здесь'}</p><div className="safe-preview-foot">ЭКРАНИРУЕМЫЙ ВЫВОД <span>● SAFE</span></div></div>
