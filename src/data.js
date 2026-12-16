@@ -90,6 +90,36 @@ for source, count in counts.items():
   },
 ];
 
+export const codeQuiz = [
+  {
+    prompt: 'Как безопаснее передать email в запрос базы данных?',
+    options: [
+      'db.query("SELECT * FROM users WHERE email = " + email)',
+      'db.query("SELECT * FROM users WHERE email = $1", [email])',
+    ],
+    answer: 1,
+    explanation: 'Параметр связывается отдельно от SQL-шаблона и не может изменить его структуру.',
+  },
+  {
+    prompt: 'Как показать пользовательский комментарий в React?',
+    options: [
+      'return <p>{comment}</p>;',
+      'return <div dangerouslySetInnerHTML={{ __html: comment }} />;',
+    ],
+    answer: 0,
+    explanation: 'JSX выводит строку как текст. Не вставляй непроверенный ввод как готовую HTML-разметку.',
+  },
+  {
+    prompt: 'Что сохранить в записи пользователя?',
+    options: [
+      'password',
+      'hasher.hash(password)',
+    ],
+    answer: 1,
+    explanation: 'Храни результат медленного парольного хэширования, а исходный пароль не записывай.',
+  },
+];
+
 export const partners = [
   { name: 'Beeline', image: '/images/partners/beeline.webp' },
   { name: 'EPAM', image: '/images/partners/epam.webp' },

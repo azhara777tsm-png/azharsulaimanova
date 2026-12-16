@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HashRouter, Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom';
-import { program, teachers, careers, codeExamples, projects, news, tips, quiz, faq, partners, ctfChallenges, achievements } from './data';
+import { program, teachers, careers, codeExamples, codeQuiz, projects, news, tips, quiz, faq, partners, ctfChallenges, achievements } from './data';
 import { passwordLevel, questionErrors } from './security';
 import './style.css';
 import './cover.css';
@@ -247,6 +247,42 @@ function CodeLine({ value }) {
   })}</span>;
 }
 
+function CodeQuiz() {
+  const [step, setStep] = useState(0);
+  const [answer, setAnswer] = useState(null);
+  const [score, setScore] = useState(0);
+  const question = codeQuiz[step];
+
+  function choose(index) {
+    setAnswer(index);
+    if (index === question.answer) setScore(current => current + 1);
+  }
+
+  function next() {
+    setStep(current => current + 1);
+    setAnswer(null);
+  }
+
+  function restart() {
+    setStep(0);
+    setAnswer(null);
+    setScore(0);
+  }
+
+  return <section className="code-quiz" aria-labelledby="code-quiz-heading">
+    <div className="code-quiz-heading"><div><p className="eyebrow">ПРОВЕРЬ СВОЙ ВЫБОР</p><h2 id="code-quiz-heading">Защита в нескольких строках</h2></div><span>{question ? `${step + 1} / ${codeQuiz.length}` : `${score} / ${codeQuiz.length}`}</span></div>
+    {question ? <>
+      <h3>{question.prompt}</h3>
+      <div className="code-quiz-options" role="group" aria-label="Варианты ответа">
+        {question.options.map((option, index) => <button key={option} type="button" aria-pressed={answer === index} disabled={answer !== null} onClick={() => choose(index)}>
+          <span>{index === 0 ? 'A' : 'B'}</span><code>{option}</code>
+        </button>)}
+      </div>
+      {answer !== null && <div className="code-quiz-feedback" role="status"><p><strong>{answer === question.answer ? 'Верно. ' : 'Разбор. '}</strong>{question.explanation}</p><button className="text-button" type="button" onClick={next}>{step === codeQuiz.length - 1 ? 'Показать результат' : 'Следующий вопрос'} →</button></div>}
+    </> : <div className="code-quiz-result" role="status"><p>Результат: <strong>{score} из {codeQuiz.length}</strong></p><button className="button compact" type="button" onClick={restart}>Пройти ещё раз</button></div>}
+  </section>;
+}
+
 function CodeLab() {
   const [selected, setSelected] = useState(0);
   const [copyMessage, setCopyMessage] = useState('');
@@ -284,6 +320,7 @@ function CodeLab() {
       <div className="xss-demo-copy"><p className="eyebrow">ИНТЕРАКТИВНАЯ ПРОВЕРКА</p><h2 id="xss-demo-heading">Строка или разметка?</h2><p>Попробуй вставить HTML. React выведет ввод как обычный текст — он не станет исполняемой разметкой.</p><label htmlFor="safe-preview-input">Учебный ввод</label><textarea id="safe-preview-input" rows={3} maxLength={300} value={sample} onChange={event => setSample(event.target.value)} /><small>Ввод остаётся в этой вкладке и никуда не отправляется.</small></div>
       <div className="safe-preview"><div className="safe-preview-head"><span><i /> ПРЕДПРОСМОТР</span><span>TEXT NODE</span></div><p>{sample || 'Текст появится здесь'}</p><div className="safe-preview-foot">ЭКРАНИРУЕМЫЙ ВЫВОД <span>● SAFE</span></div></div>
     </section>
+    <CodeQuiz />
   </Page>;
 }
 
