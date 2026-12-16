@@ -24,6 +24,49 @@ export const careers = [
   { title: 'Специалист по безопасности приложений', body: 'Проверяет программные продукты и помогает разработчикам устранять уязвимости.' },
 ];
 
+export const codeExamples = [
+  {
+    id: 'sql-parameters',
+    tab: 'SQL · JavaScript',
+    language: 'JavaScript / PostgreSQL',
+    filename: 'queries/users.js',
+    title: 'Передавай данные отдельно от запроса',
+    explanation: 'Плейсхолдер $1 остаётся частью SQL-шаблона, а email передаётся отдельным параметром драйверу базы данных.',
+    code: `const result = await db.query(
+  "SELECT id, email FROM users WHERE email = $1",
+  [email]
+);`,
+  },
+  {
+    id: 'react-text',
+    tab: 'XSS · React',
+    language: 'React / JSX',
+    filename: 'components/Comment.jsx',
+    title: 'Показывай пользовательский текст как текст',
+    explanation: 'React экранирует строку при выводе через JSX. Не вставляй непроверенную строку через dangerouslySetInnerHTML.',
+    code: `function Comment({ message }) {
+  return <p className="comment">{message}</p>;
+}`,
+  },
+  {
+    id: 'log-review',
+    tab: 'SOC · Python',
+    language: 'Python 3',
+    filename: 'analysis/failed_logins.py',
+    title: 'Замечай повторяющиеся ошибки входа',
+    explanation: 'Пример разбирает только учебные события в памяти. Порог — повод проверить журнал по процедуре команды, а не автоматически блокировать пользователя.',
+    code: `from collections import Counter
+
+failed = [event for event in events
+          if event["status"] == "failed"]
+counts = Counter(event["source"] for event in failed)
+
+for source, count in counts.items():
+    if count >= 5:
+        print(f"Review {source}: {count} failures")`,
+  },
+];
+
 export const partners = [
   { name: 'Beeline', image: '/images/partners/beeline.webp' },
   { name: 'EPAM', image: '/images/partners/epam.webp' },

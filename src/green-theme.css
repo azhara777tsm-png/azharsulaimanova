@@ -191,7 +191,7 @@ body::before {
   .nav-links { gap: 10px; }
   .nav-links > a { font-size: .76rem; }
 }
-@media (max-width: 1020px) {
+@media (max-width: 1200px) {
   .header .menu { display: inline-flex; }
   .header .nav { display: none; position: absolute; top: calc(100% + 7px); left: 4%; right: 4%; padding: 15px; border: 1px solid var(--line); border-radius: 10px; background: rgba(10, 27, 14, .98); box-shadow: 0 20px 50px rgba(0, 0, 0, .38); align-items: stretch; }
   .header .nav.open { display: flex; flex-direction: column; }

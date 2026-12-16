@@ -1,12 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HashRouter, Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom';
-import { program, teachers, careers, projects, news, tips, quiz, faq, partners, ctfChallenges, achievements } from './data';
+import { program, teachers, careers, codeExamples, projects, news, tips, quiz, faq, partners, ctfChallenges, achievements } from './data';
 import { passwordLevel, questionErrors } from './security';
 import './style.css';
 import './cover.css';
 import './home-guide.css';
 import './green-theme.css';
+import './code-lab.css';
 import collegeMark from './assets/college-mark.svg';
 
 const college = {
@@ -21,7 +22,7 @@ const college = {
 };
 
 const nav = [
-  ['/about', 'О направлении'], ['/program', 'Программа'], ['/teachers', 'Преподаватели'], ['/projects', 'Проекты'], ['/news', 'Новости'], ['/lab', 'Практикум'], ['/ctf', 'CTF'], ['/contacts', 'Контакты'],
+  ['/about', 'О направлении'], ['/program', 'Программа'], ['/teachers', 'Преподаватели'], ['/code', 'Код'], ['/projects', 'Проекты'], ['/news', 'Новости'], ['/lab', 'Практикум'], ['/ctf', 'CTF'], ['/contacts', 'Контакты'],
 ];
 
 function Brand() {
@@ -63,7 +64,7 @@ function Header() {
 
 function Footer() {
   return <footer><div className="wrap footer"><Brand /><div className="footer-contact"><span>ПРИЁМНАЯ КОМИССИЯ</span><a href={`tel:${college.phone.replaceAll(' ', '')}`}>{college.phone}</a><a href={`mailto:${college.email}`}>{college.email}</a><small>{college.address}</small></div><p>Инженерный колледж · кибербезопасность</p><nav aria-label="Дополнительные разделы">
-    <Link to="/career">Карьера</Link><Link to="/contacts">Контакты</Link>
+    <Link to="/career">Карьера</Link><Link to="/code">Код</Link><Link to="/contacts">Контакты</Link>
   </nav></div></footer>;
 }
 
@@ -106,6 +107,13 @@ function Hero() {
     <h1 id="hero-heading" className="hero-title" aria-label="Кибербезопасность">CYBER</h1>
     <div className="hero-landscape hero-foreground" aria-hidden="true" />
     <div className="hero-vignette" aria-hidden="true" />
+    <div className="hero-terminal" aria-hidden="true">
+      <div className="terminal-top"><span><i /> SAFE LAB / LIVE</span><span>01 — 03</span></div>
+      <pre><code><span className="token-keyword">const</span> query = <span className="token-string">"... $1"</span>;
+<span className="token-keyword">await</span> db.query(query, [email]);
+<span className="token-comment">// input stays data</span></code></pre>
+      <div className="terminal-bottom"><span>PARAMETERIZED</span><span className="terminal-ok">● READY</span></div>
+    </div>
     <div className="hero-content">
       <p className="hero-subject">Кибербезопасность · E|C</p>
       <p className="hero-lead">Сети, безопасный код и расследование цифровых угроз</p>
@@ -153,8 +161,25 @@ function HomeGuide() {
 function Home() {
   return <main id="main">
     <Hero />
+    <HomeCodePeek />
     <HomeGuide />
   </main>;
+}
+
+function HomeCodePeek() {
+  return <section className="code-peek wrap" aria-labelledby="code-peek-heading">
+    <div className="code-peek-copy">
+      <p className="eyebrow">SECURE BY DESIGN / 03 ПАТТЕРНА</p>
+      <h2 id="code-peek-heading">Хороший код — часть защиты</h2>
+      <p>Параметры вместо SQL-склейки, безопасный вывод текста, внимательный разбор журналов.</p>
+      <Link className="button" to="/code">Открыть лабораторию кода <span aria-hidden="true">↗</span></Link>
+    </div>
+    <div className="code-peek-window" aria-label="Пример параметризованного SQL-запроса">
+      <div className="code-peek-bar"><span><i /> queries/users.js</span><span>JavaScript</span></div>
+      <pre><code>{codeExamples[0].code}</code></pre>
+      <div className="code-peek-status"><span>● ЗАПРОС ГОТОВ</span><span>ВВОД ПЕРЕДАН ОТДЕЛЬНО</span></div>
+    </div>
+  </section>;
 }
 
 function About() {
@@ -202,6 +227,46 @@ function Program() {
   return <Page kicker="/ УЧЕБНЫЙ ПЛАН" title="От систем к защите" intro="Выбери курс, чтобы посмотреть учебные темы. План отмечен как демонстрационный до подтверждения колледжем.">
     <div className="filters" aria-label="Курс обучения">{program.map((item, index) => <button type="button" key={item.title} aria-pressed={index === selected} onClick={() => setSelected(index)}>{index + 1} курс</button>)}</div>
     <div aria-live="polite"><Card item={program[selected]} /></div>
+  </Page>;
+}
+
+function CodeLab() {
+  const [selected, setSelected] = useState(0);
+  const [copyMessage, setCopyMessage] = useState('');
+  const [sample, setSample] = useState('<img src=x onerror=alert(1)>');
+  const example = codeExamples[selected];
+
+  async function copyExample() {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(example.code);
+      setCopyMessage('Код скопирован');
+    } catch {
+      setCopyMessage('Выдели код и скопируй вручную');
+    }
+  }
+
+  function selectExample(index) {
+    setSelected(index);
+    setCopyMessage('');
+  }
+
+  return <Page kicker="/ ЛАБОРАТОРИЯ КОДА" title="Код с защитой внутри" intro="Три коротких паттерна для баз данных, интерфейсов и анализа событий. Примеры учебные: проверяй их на тестовых данных.">
+    <section className="code-workbench" aria-label="Примеры защитного кода">
+      <div className="code-tabs" role="tablist" aria-label="Выбери пример кода">
+        {codeExamples.map((item, index) => <button key={item.id} type="button" role="tab" id={`code-tab-${item.id}`} aria-selected={selected === index} aria-controls="code-panel" onClick={() => selectExample(index)}>{item.tab}</button>)}
+      </div>
+      <div className="code-window">
+        <div className="code-window-bar"><span className="code-file"><i />{example.filename}</span><span className="code-language">{example.language}</span><button className="copy-code" type="button" onClick={copyExample}>Копировать ↗</button></div>
+        <pre id="code-panel" role="tabpanel" tabIndex={0} aria-labelledby={`code-tab-${example.id}`}><code>{example.code.split('\n').map((line, index) => <span className="code-line" key={index}>{line || '\u00a0'}</span>)}</code></pre>
+        <div className="code-window-foot"><span>УЧЕБНЫЙ ПРИМЕР · БЕЗ СЕКРЕТОВ</span><span className="copy-status" role="status" aria-live="polite">{copyMessage || 'ПЕРЕМЕННЫЕ — ТОЛЬКО ДАННЫЕ'}</span></div>
+      </div>
+      <aside className="code-explainer"><p className="eyebrow">{example.language}</p><h2>{example.title}</h2><p>{example.explanation}</p></aside>
+    </section>
+    <section className="xss-demo" aria-labelledby="xss-demo-heading">
+      <div className="xss-demo-copy"><p className="eyebrow">ИНТЕРАКТИВНАЯ ПРОВЕРКА</p><h2 id="xss-demo-heading">Строка или разметка?</h2><p>Попробуй вставить HTML. React выведет ввод как обычный текст — он не станет исполняемой разметкой.</p><label htmlFor="safe-preview-input">Учебный ввод</label><textarea id="safe-preview-input" rows={3} maxLength={300} value={sample} onChange={event => setSample(event.target.value)} /><small>Ввод остаётся в этой вкладке и никуда не отправляется.</small></div>
+      <div className="safe-preview"><div className="safe-preview-head"><span><i /> ПРЕДПРОСМОТР</span><span>TEXT NODE</span></div><p>{sample || 'Текст появится здесь'}</p><div className="safe-preview-foot">ЭКРАНИРУЕМЫЙ ВЫВОД <span>● SAFE</span></div></div>
+    </section>
   </Page>;
 }
 
@@ -379,7 +444,7 @@ function App() {
   return <><a href="#main" className="skip" onClick={event => { event.preventDefault(); content.current.focus(); }}>К содержанию</a><Header /><div ref={content} tabIndex={-1} className="route-content"><Routes>
     <Route path="/" element={<Home />} /><Route path="/about" element={<About />} /><Route path="/program" element={<Program />} />
     <Route path="/teachers" element={<Teachers />} /><Route path="/career" element={<Career />} />
-    <Route path="/projects" element={<Projects />} /><Route path="/lab" element={<Lab />} /><Route path="/ctf" element={<CTF />} />
+    <Route path="/projects" element={<Projects />} /><Route path="/code" element={<CodeLab />} /><Route path="/lab" element={<Lab />} /><Route path="/ctf" element={<CTF />} />
     <Route path="/news" element={<NewsPage />} />
     <Route path="/news/:id" element={<NewsDetail />} /><Route path="/contacts" element={<Contacts />} /><Route path="/admission" element={<Admission />} />
     <Route path="*" element={<NotFound />} />
